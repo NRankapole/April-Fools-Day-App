@@ -1,0 +1,20 @@
+<div>
+  <h2>Add-ons</h2>
+  <p>Any preferred add-ons to your drink.</p>
+
+  <div class="option-group">
+    <button
+      *ngFor="let addOn of addOns"
+      (click)="selectAddOn(addOn)"
+      [disabled]="confirmed">
+      {{ addOn.name }}
+      <span *ngIf="addOn.recommended">(Highly Recommended)</span>
+    </button>
+  </div>
+
+  <div *ngIf="confirmed">
+    <p *ngIf="gagMessage">{{ gagMessage }}</p>
+    <p>Add-on assigned: <strong>{{ assignedAddOn }}</strong></p>
+    <button (click)="onNext()">Next</button>
+  </div>
+</div>

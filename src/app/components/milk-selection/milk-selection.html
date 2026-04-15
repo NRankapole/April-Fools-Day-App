@@ -1,0 +1,19 @@
+<div class="animate-in">
+  <h2>Milk Preference</h2>
+
+  <p>What type of milk do you prefer?</p>
+
+  <div class="option-group">
+    <button
+      *ngFor="let option of milkOptions"
+      (click)="selectMilkOption(option)" 
+      [disabled]="option.disabled">
+      {{ option.name }}
+    </button>
+  </div>
+
+    <div *ngIf="selectedOption">
+    <p>Selected: <strong>{{ selectedOption }}</strong></p>
+    <button (click)="onNext()">Next</button>
+  </div>
+</div>

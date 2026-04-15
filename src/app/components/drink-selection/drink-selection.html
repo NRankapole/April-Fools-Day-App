@@ -1,0 +1,23 @@
+<div>
+  <h2>Drink Preference</h2>
+  <p>Please select your preferred drink from the options below.</p>
+
+  <div class="option-group">
+    <button
+      *ngFor="let drink of drinks"
+      (click)="selectDrink(drink)"
+      [disabled]="drink.disabled"
+      [ngClass]="{ selected: selectedDrink === drink.name }">
+      {{ drink.name }}
+    </button>
+  </div>
+
+  <div *ngIf="rejectionMessage" class="message warning">
+    <p>{{ rejectionMessage }}</p>
+  </div>
+
+  <div *ngIf="confirmed" class="message success">
+    <p>Great choice.</p>
+    <button (click)="onNext()">Next</button>
+  </div>
+</div>

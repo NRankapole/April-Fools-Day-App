@@ -1,0 +1,26 @@
+<div>
+
+  <div *ngIf="introPhase">
+    <h2>Okay...</h2>
+    <p>I don't mean to be 'that' kind of survey but you should be concerned.</p>
+    <p>You were unable to identify what 'DVT' stands for? The literal name of your company!?</p>
+   <p><em>(you also ignored an add-on option that I <strong>personally</strong> recommended but whatever)</em></p>
+    <p>Unfornately for you these answers <strong>will</strong> be shared with management.</p>
+    <p>Press continue to answer one final question:</p>
+    <button (click)="dismissIntro()">Continue</button>
+  </div>
+
+  <div *ngIf="!introPhase && !selected">
+    <h2>How are you finding <em>D</em>ynamic <em>V</em>isual <em>T</em>echnologies so far?</h2>
+    <p>Please select the option that best reflects your experience.</p>
+
+    <div class="option-group">
+      <button
+        *ngFor="let option of visibleOptions"
+        (click)="selectOption(option)">
+        {{ option }}
+      </button>
+    </div>
+  </div>
+
+</div>

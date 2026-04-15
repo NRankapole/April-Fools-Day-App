@@ -1,0 +1,17 @@
+<div>
+  <h2>Special Instructions</h2>
+
+  <div *ngIf="!interrupted">
+    <p>Please enter any special instructions for your preferred drink. (type 'none' if N/A)</p>
+    <textarea
+      (focus)="onFocus()"
+      placeholder="Type here...">
+    </textarea>
+  </div>
+
+  <div *ngIf="interrupted">
+    <p>Nevermind. We don't have a barista so, we're going to take that as <strong> 'N/A'</strong> anyway.</p>
+    <p>- Your 'special instructions' have been noted.</p>
+    <button (click)="onNext()">Next</button>
+  </div>
+</div>

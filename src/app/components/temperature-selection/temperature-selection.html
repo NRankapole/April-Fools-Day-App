@@ -1,0 +1,24 @@
+<div>
+  <h2>Temperature Preference</h2>
+  <p>How do you prefer your drink?</p>
+
+  <div class="button-container" (mouseenter)="onContainerEnter()" (mouseleave)="onContainerLeave()">
+
+    <button class="hot-button" [class.hidden]="hotHidden" [disabled]="hotHidden || confirmed" (click)="selectHot()">
+      Hot
+    </button>
+
+    <button class="iced-button" [class.expanded]="hotHidden" (click)="selectIced()"
+      [disabled]="confirmed && confirmedValue === 'Iced'">
+      Iced
+    </button>
+  </div>
+
+  <p *ngIf="gagMessage">{{ gagMessage }} Confirm selection.</p>
+
+
+  <div *ngIf="confirmed">
+    <p>Temperature confirmed: <strong>{{ confirmedValue }}</strong></p>
+    <button (click)="onNext()">Next</button>
+  </div>
+</div>

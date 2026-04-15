@@ -1,0 +1,18 @@
+<div class="animate-in">
+  <h2>Processing Results</h2>
+ 
+  <div class="terminal-container">
+    <div class="terminal-content">
+      <div *ngFor="let msg of displayedMessages()" class="terminal-line">
+        {{ msg }}
+      </div>
+    </div>
+  </div>
+ 
+  <button
+    (click)="onNext()"
+    *ngIf="sequenceComplete()"
+    class="success">
+    Continue
+  </button>
+</div>

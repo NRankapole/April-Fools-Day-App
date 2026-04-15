@@ -1,0 +1,27 @@
+<div>
+  <h2>Sweetness Preference</h2>
+  <p>Select your preferred drink sweetness level.</p>
+
+  <p>Current value: <strong>{{ sliderValue }} / 10</strong></p>
+  
+  <input
+    type="range"
+    min="1"
+    max="10"
+    [(ngModel)]="sliderValue"
+    [disabled]="locked"
+  />
+
+   <button
+    *ngIf="!locked"
+    (click)="onConfirm()">
+    Confirm
+  </button>
+
+
+    <div *ngIf="overrideComplete">
+    <p *ngIf="gagMessage">{{ gagMessage }}</p>
+    <p> Selected sweetness level: {{sliderValue}}</p>
+    <button (click)="onNext()">Next</button>
+  </div>
+</div>

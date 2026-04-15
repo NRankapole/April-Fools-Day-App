@@ -1,0 +1,47 @@
+<div>
+ <h2>Caffeine Preference</h2>
+  <div *ngIf="phase()=== 'selection'">
+    <p>Please select your preferred caffeine level.</p>
+    <div class="option-group">
+      <button *ngFor="let option of options" (click)="selectOption(option)" class="option-button">
+        {{ option }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="phase() === 'verification'">
+     <p><strong>Quick verification required</strong></p>
+    <p>What does DVT stand for?</p>
+    <input
+      [(ngModel)]="dvtInput"
+      type="text"
+      placeholder="Enter your answer"
+      class="verification-input"
+      [disabled]="verificationSubmitted()"
+    />
+
+    <button
+      (click)="onSubmitClick()"
+      [disabled]="verificationSubmitted()"
+      class="verification-button">
+      Submit Answer
+    </button>
+    <p class="warning-text" *ngIf="!verificationSubmitted">
+      Auto-submitting in 6.5 seconds...
+    </p>
+  </div>
+
+  <div *ngIf="phase() === 'override'">
+    <h2>Processing Selection…</h2>
+    <p>You answered: <em>"{{ dvtAnswer() }}"</em></p>
+    <div>
+      <p *ngFor="let msg of displayedMessages()">{{ msg }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="phase() === 'done'">
+    <p>Selection confirmed.</p>
+    <button (click)="onNext()">Next</button>
+  </div>
+
+</div>

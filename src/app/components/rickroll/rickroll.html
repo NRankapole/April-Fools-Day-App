@@ -1,0 +1,12 @@
+<div>
+  <h2>Survey Complete</h2>
+  <p>Thank you, <strong>{{ jumbledName }}</strong>. Your responses have been recorded and submitted to management.</p>
+  <p>A full summary of your drink preferences and associated notes has been compiled for review.</p>
+  <p>To view your submitted responses, please click the link below.</p>
+
+  <button (click)="onViewResults()">View My Submitted Responses</button>
+
+  <p *ngIf="linkClicked">
+    If the page did not open, <a href="https://youtu.be/dQw4w9WgXcQ?si=TNE0C8IfsjLc2w94" target="_blank">click here</a>.
+  </p>
+</div>

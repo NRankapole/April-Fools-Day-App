@@ -1,0 +1,44 @@
+<div class="animate-in">
+  <h2>Employee Identification</h2>
+
+  <p>Please enter your full name for the record:</p>
+
+  <input
+    [(ngModel)]="firstInput"
+    type="text"
+    placeholder="e.g John Smith"
+     [disabled]="firstLocked"
+  />
+
+   <button
+    (click)="onFirstConfirm()"
+    [disabled]="!firstInput.trim() || firstLocked">
+    Confirm
+  </button>
+
+  <div *ngIf="attemptCount === 1 && !nameConfirmed">
+    <p>Name provided: <strong>{{ displayName }}</strong></p>
+    <p>If this is incorrect, please re-confirm below.</p>
+    <input
+      [(ngModel)]="secondInput"
+      type="text"
+      placeholder="Re-enter your name"
+    />
+    <button 
+    (click)="onSecondConfirm()"
+    [disabled]="!secondInput.trim()"
+    >Re-confirm</button>
+  </div>
+
+  <div *ngIf="nameConfirmed">
+    <p>Confirmed name: <strong>{{ displayName }}</strong></p>
+    
+  <button 
+    *ngIf="nameConfirmed"
+    (click)="proceedToNext()"
+    class="success">
+    Next
+  </button>
+  </div>
+
+</div>
